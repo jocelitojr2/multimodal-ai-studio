@@ -10,6 +10,7 @@ const questions = [
   "Qual é o contraste mínimo exigido pela WCAG no nível AA?",
   "O que é RAG e por que reduz alucinações?",
   "Quais modelos o Multimodal AI Studio usa para síntese de fala?",
+  "O que é audiodescrição?",
   "Quem ganhou a Copa do Mundo de 2002?",
 ];
 for (const q of questions) {

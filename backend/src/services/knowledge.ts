@@ -22,26 +22,26 @@ export async function loadKnowledge(dir: string, chunkSize: number, chunkOverlap
   const files = (await readdir(dir)).filter((f) => f.endsWith(".md")).sort();
   const splitter = new MarkdownTextSplitter({ chunkSize, chunkOverlap });
   const hash = createHash("sha256");
-  hash.update(`${chunkSize}:${chunkOverlap}`);
+  hash.update(`v2:${chunkSize}:${chunkOverlap}`); // muda quando a estratégia de divisão muda
   const chunks: KnowledgeChunk[] = [];
 
   for (const file of files) {
     const content = (await readFile(path.join(dir, file), "utf8")).replace(/\r\n/g, "\n");
     hash.update(file).update(content);
     const title = content.match(/^#\s+(.+)$/m)?.[1]?.trim() ?? file.replace(/\.md$/, "");
-    const pieces = await splitter.splitText(content);
-    pieces.forEach((piece, i) => {
-      // Seção: último "## " que aparece antes (ou dentro) do trecho.
-      const before = content.slice(0, content.indexOf(piece) + piece.length);
-      const headings = [...before.matchAll(/^##+\s+(.+)$/gm)];
-      chunks.push({
-        id: `${file}#${i}`,
-        source: file,
-        title,
-        section: headings.at(-1)?.[1]?.trim() ?? title,
-        text: piece.trim(),
-      });
-    });
+    // 1º divide por seção ("## "): cada trecho fala de um só assunto, o que melhora a busca.
+    // Seções longas são subdivididas pelo MarkdownTextSplitter do LangChain, com sobreposição.
+    const sections = content.split(/^(?=##\s)/m);
+    let i = 0;
+    for (const section of sections) {
+      const heading = section.match(/^##+\s+(.+)$/m)?.[1]?.trim() ?? title;
+      const body = section.replace(/^#{1,6}\s.*$/gm, "").trim();
+      if (!body) continue;
+      const pieces = body.length <= chunkSize ? [body] : await splitter.splitText(body);
+      for (const piece of pieces) {
+        chunks.push({ id: `${file}#${i++}`, source: file, title, section: heading, text: piece.trim() });
+      }
+    }
   }
   return { hash: hash.digest("hex").slice(0, 16), documents: files.length, chunks };
 }

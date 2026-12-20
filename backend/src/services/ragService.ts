@@ -56,8 +56,9 @@ export interface RagService {
 }
 
 const SYSTEM_PROMPT = `Você é o assistente do Multimodal AI Studio, especialista em acessibilidade digital e inteligência artificial.
-Responda em português do Brasil, de forma clara e objetiva, em no máximo 5 frases.
-Use SOMENTE as informações do CONTEXTO. Cite as fontes usadas com o número entre colchetes, como [1].
+Responda em português do Brasil, em no máximo 4 frases, usando SOMENTE os fatos do CONTEXTO.
+Os trechos estão em ordem de relevância: baseie a resposta principalmente no trecho [1].
+Prefira reaproveitar as frases do contexto em vez de reescrever com suas palavras, e não misture informações de trechos sobre assuntos diferentes.
 Se o contexto não tiver a resposta, diga exatamente: "Não encontrei essa informação na base de conhecimento."`;
 
 export function createRagService(opts: RagOptions, embed: Embedder, generate: Generator | null): RagService {

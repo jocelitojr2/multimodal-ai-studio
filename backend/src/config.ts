@@ -24,7 +24,7 @@ export const config = {
     embedModel: process.env.RAG_EMBED_MODEL ?? "Xenova/multilingual-e5-small",
     llmModel: process.env.RAG_LLM_MODEL ?? "onnx-community/Qwen2.5-0.5B-Instruct",
     llmEnabled: (process.env.RAG_LLM_ENABLED ?? "true").toLowerCase() !== "false",
-    topK: num("RAG_TOP_K", 4),
+    topK: num("RAG_TOP_K", 3),
     minScore: Number(process.env.RAG_MIN_SCORE ?? 0.78),
     maxNewTokens: num("RAG_MAX_NEW_TOKENS", 220),
     chunkSize: num("RAG_CHUNK_SIZE", 700),

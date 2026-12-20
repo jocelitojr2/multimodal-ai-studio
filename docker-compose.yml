@@ -32,7 +32,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: ${BACKEND_MEMORY_LIMIT:-4g}
+          memory: ${BACKEND_MEMORY_LIMIT:-6g}
     restart: unless-stopped
 
   tts-service:
