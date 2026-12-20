@@ -93,14 +93,17 @@ export function createRagService(opts: RagOptions, embed: Embedder, generate: Ge
   };
 
   const toSources = (hits: SearchHit[]): RagSource[] =>
-    hits.map((h, i) => ({
-      ref: i + 1,
-      title: h.chunk.title,
-      section: h.chunk.section,
-      source: h.chunk.source,
-      score: Math.round(h.score * 1000) / 1000,
-      excerpt: h.chunk.text.length > 320 ? `${h.chunk.text.slice(0, 320).trimEnd()}…` : h.chunk.text,
-    }));
+    hits.map((h, i) => {
+      const plain = h.chunk.text.replace(/^#+\s.*$/gm, "").replace(/\s+/g, " ").trim();
+      return {
+        ref: i + 1,
+        title: h.chunk.title,
+        section: h.chunk.section,
+        source: h.chunk.source,
+        score: Math.round(h.score * 1000) / 1000,
+        excerpt: plain.length > 320 ? `${plain.slice(0, 320).trimEnd()}…` : plain,
+      };
+    });
 
   const extractive = (hits: SearchHit[]) =>
     hits

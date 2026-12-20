@@ -29,3 +29,6 @@ tts-service/output/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Copiado do onnxruntime-web no build
+frontend/public/ort/

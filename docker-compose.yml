@@ -1,6 +1,40 @@
 name: multimodal-ai-studio
 
+# Tudo roda em CPU. Na primeira subida os modelos são baixados do Hugging Face
+# e ficam guardados nos volumes, então as próximas subidas são rápidas.
 services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    environment:
+      PORT: 3001
+      TTS_URL: http://tts-service:5002
+      CORS_ORIGIN: http://localhost:${FRONTEND_PORT:-8080}
+      RAG_LLM_MODEL: ${RAG_LLM_MODEL:-onnx-community/Qwen2.5-0.5B-Instruct}
+      RAG_LLM_ENABLED: ${RAG_LLM_ENABLED:-true}
+      TRANSLATION_MAX_LOADED_MODELS: ${TRANSLATION_MAX_LOADED_MODELS:-2}
+    volumes:
+      - backend-models:/models
+      - rag-index:/app/data
+    ports:
+      - "3001:3001"
+    depends_on:
+      tts-service:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          memory: ${BACKEND_MEMORY_LIMIT:-4g}
+    restart: unless-stopped
+
   tts-service:
     build: ./tts-service
     environment:
@@ -10,14 +44,16 @@ services:
       TTS_MAX_LOADED_MODELS: ${TTS_MAX_LOADED_MODELS:-2}
       TTS_TORCH_THREADS: ${TTS_TORCH_THREADS:-2}
     volumes:
-      - hf-cache:/models          # modelos baixados uma única vez
-    ports:
-      - "5002:5002"               # exposto só para testes; o frontend usa o backend
+      - tts-models:/models
+    expose:
+      - "5002"
     deploy:
       resources:
         limits:
-          memory: 2g
+          memory: ${TTS_MEMORY_LIMIT:-2g}
     restart: unless-stopped
 
 volumes:
-  hf-cache:
+  backend-models:
+  tts-models:
+  rag-index:
