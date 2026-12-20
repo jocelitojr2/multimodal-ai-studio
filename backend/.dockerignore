@@ -1,0 +1,5 @@
+node_modules
+dist
+.hf-cache
+data
+src/__tests__
