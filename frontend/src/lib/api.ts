@@ -83,7 +83,7 @@ export interface HealthResponse {
 const num = (v: string | null) => (v ? Number(v) : null);
 
 export const api = {
-  health: async (): Promise<HealthResponse> => (await request("/api/health", { timeoutMs: 5_000 })).json(),
+  health: async (): Promise<HealthResponse> => (await request("/api/health", { timeoutMs: 10_000 })).json(),
 
   languages: async (): Promise<Language[]> => (await (await request("/api/translate/languages")).json()).languages,
 
