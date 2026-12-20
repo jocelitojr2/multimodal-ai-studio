@@ -170,7 +170,9 @@ export function Studio() {
           {modelLoading && (
             <div className="space-y-2" role="status" aria-live="polite">
               <p className="text-sm text-muted-foreground">
-                Baixando o modelo de legenda (só na primeira vez): {Math.round(captioner.progress)}%
+                {captioner.progress >= 100
+                  ? "Preparando o modelo de legenda..."
+                  : `Baixando o modelo de legenda (só na primeira vez): ${Math.round(captioner.progress)}%`}
               </p>
               <Progress value={captioner.progress} aria-label="Progresso do download do modelo" />
             </div>
