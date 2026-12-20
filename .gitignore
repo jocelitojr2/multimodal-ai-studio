@@ -1,0 +1,31 @@
+# Dependências e builds
+node_modules/
+dist/
+build/
+coverage/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Variáveis de ambiente locais (nunca versionar)
+.env
+.env.*
+!.env.example
+
+# Cache de modelos e dados gerados
+.hf-cache/
+models-cache/
+backend/data/
+*.onnx
+
+# Áudios gerados em testes (exemplos ficam em docs/evidencias)
+tts-service/output/
+*.log
+
+# Editor / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

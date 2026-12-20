@@ -1,0 +1,23 @@
+name: multimodal-ai-studio
+
+services:
+  tts-service:
+    build: ./tts-service
+    environment:
+      TTS_DEFAULT_ENGINE: ${TTS_DEFAULT_ENGINE:-mms}
+      TTS_ENABLE_BARK: ${TTS_ENABLE_BARK:-false}
+      TTS_MAX_CHARS: ${TTS_MAX_CHARS:-600}
+      TTS_MAX_LOADED_MODELS: ${TTS_MAX_LOADED_MODELS:-2}
+      TTS_TORCH_THREADS: ${TTS_TORCH_THREADS:-2}
+    volumes:
+      - hf-cache:/models          # modelos baixados uma única vez
+    ports:
+      - "5002:5002"               # exposto só para testes; o frontend usa o backend
+    deploy:
+      resources:
+        limits:
+          memory: 2g
+    restart: unless-stopped
+
+volumes:
+  hf-cache:
