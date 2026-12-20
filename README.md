@@ -333,6 +333,7 @@ multimodal-ai-studio/
 ## 14. Limitações e próximos passos
 
 - A legenda sai em inglês e pode errar detalhes (por exemplo, contar "um gato" quando há dois). Por isso o texto é editável antes de traduzir.
+- A tradução para português usa o token `>>pt_BR<<`, mas o modelo en-ROMANCE às vezes produz construções do português europeu (por exemplo, "a chutar" em vez de "chutando").
 - O LLM de 0,5 B às vezes simplifica ou distorce o contexto; o 1,5 B responde melhor, ao custo de mais memória. As fontes sempre aparecem para conferência.
 - O MMS-TTS tem uma voz por idioma e licença não comercial.
 - Evoluções possíveis: modelos de legenda multilíngues (Florence-2), mais idiomas com NLLB-200, banco vetorial dedicado (SQLite/pgvector), upload de PDFs para a base, streaming das respostas e fila de tarefas para muitos usuários.
