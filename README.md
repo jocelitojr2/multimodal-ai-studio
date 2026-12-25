@@ -276,9 +276,9 @@ As capturas ficam em [`docs/evidencias/`](docs/evidencias).
 | Recurso | Captura |
 | --- | --- |
 | Chat RAG com fontes | ![Chat RAG respondendo sobre contraste WCAG com as fontes citadas](docs/evidencias/03-rag.png) |
-| Estúdio: legenda, tradução e áudio | _Adicione aqui `docs/evidencias/02-estudio.png` com uma imagem sua._ |
-| `docker compose up` com os 3 serviços saudáveis | _Adicione aqui `docs/evidencias/04-docker.png`._ |
-| Áudio gerado | _Adicione aqui um `.wav` de exemplo em `docs/evidencias/`._ |
+| Estúdio: legenda, tradução e áudio | ![Estúdio: legenda, tradução e áudio](docs/evidencias/02-estudio.png) |
+| `docker compose up` com os 3 serviços saudáveis | ![docker compose up](docs/evidencias/04-docker.png) |
+| Áudio gerado | <audio controls src="docs/evidencias/legenda-pt.wav"></audio> |
 
 ## 12. Testes
 
